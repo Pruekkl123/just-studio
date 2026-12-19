@@ -33,9 +33,8 @@ h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
 .btn-ghost{border-color:var(--line);background:var(--card)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
-/* Header & Logo */
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s}
-header.scrolled{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.02)}
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.02)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.05em}
 .logo img{height:38px;width:auto;border-radius:8px}
@@ -96,19 +95,13 @@ a.cinfo:hover{border-color:var(--accent)}
 footer{padding:34px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* Animation */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.show{opacity:1;transform:none}
-
 @media(max-width:700px){
   section{padding:76px 0}
   .menu{gap:14px}
   .menu a{font-size:14px}
   .stats{gap:28px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
 </style>
-<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -129,20 +122,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow reveal" data-i18n="hero_eyebrow">Just Studio</span>
-    <h1 class="reveal">Just <span>Studio</span></h1>
-    <p class="lead reveal" data-i18n="hero_tagline" id="tagline"></p>
-    <div class="hero-btns reveal">
+    <span class="eyebrow" data-i18n="hero_eyebrow">Just Studio</span>
+    <h1>Just <span>Studio</span></h1>
+    <p class="lead" data-i18n="hero_tagline" id="tagline"></p>
+    <div class="hero-btns">
       <a href="#brands" class="btn btn-pri" data-i18n="btn_brands">ดูธุรกิจในเครือ →</a>
       <a href="#contact" class="btn btn-ghost" data-i18n="btn_contact">ติดต่อเรา</a>
     </div>
-    <div class="stats reveal" id="stats"></div>
+    <div class="stats" id="stats"></div>
   </div>
 </section>
 
 <section id="brands">
   <div class="wrap">
-    <div class="reveal">
+    <div>
       <span class="eyebrow" data-i18n="brands_eyebrow">Our Brands</span>
       <h2 data-i18n="brands_title">ธุรกิจในเครือ</h2>
     </div>
@@ -152,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="partners">
   <div class="wrap">
-    <div class="reveal">
+    <div>
       <span class="eyebrow" data-i18n="partners_eyebrow">Our Partners</span>
       <h2 data-i18n="partners_title">พาร์ตเนอร์ของเรา</h2>
       <p class="lead" data-i18n="partners_lead">พันธมิตรผู้ร่วมสนับสนุนและพัฒนาโครงการร่วมกัน</p>
@@ -163,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="contact">
   <div class="wrap">
-    <div class="reveal">
+    <div>
       <span class="eyebrow" data-i18n="contact_eyebrow">Contact</span>
       <h2 data-i18n="contact_title">ติดต่อเรา</h2>
     </div>
@@ -294,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }
 
     $('brandGrid').innerHTML = SITE.brands.map(b =>
-      '<div class="brand reveal show">' +
+      '<div class="brand">' +
         '<span class="status">' + esc(t.status_active) + '</span>' +
         '<div class="brand-icon">' + esc(b.icon) + '</div>' +
         '<h3>' + esc(b.name) + '</h3>' +
@@ -306,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     ).join('');
 
     $('partnerGrid').innerHTML = SITE.partners.map(p =>
-      '<div class="partner reveal show">' +
+      '<div class="partner">' +
         '<div class="partner-icon">' + esc(p.icon) + '</div>' +
         '<div>' +
           '<h3>' + esc(p.name) + '</h3>' +
@@ -324,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     $('contactList').innerHTML = contacts.map(c => {
       const ext = c.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '';
-      return '<a class="cinfo reveal show" href="' + esc(c.href) + '"' + ext + '><span class="ico">' + c.ico + '</span><div><small>' + esc(c.label) + '</small><b>' + esc(c.value) + '</b></div></a>';
+      return '<a class="cinfo" href="' + esc(c.href) + '"' + ext + '><span class="ico">' + c.ico + '</span><div><small>' + esc(c.label) + '</small><b>' + esc(c.value) + '</b></div></a>';
     }).join('');
   }
 
@@ -333,10 +326,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     localStorage.setItem('wwn_lang', currentLang);
     updateContent();
   };
-
-  const onScroll = () => $('header').classList.toggle('scrolled', window.scrollY > 20);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   $('year').textContent = new Date().getFullYear();
   updateContent();
