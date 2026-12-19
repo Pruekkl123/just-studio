@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Family Tasks & Shared Mate Code</title>
+    <title>Family Tasks & Custom Mate Code</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -120,7 +120,7 @@
             color: var(--primary);
         }
 
-        .btn-add {
+        .btn-action {
             background-color: var(--primary);
             color: white;
             border: none;
@@ -136,11 +136,11 @@
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
         }
 
-        .btn-add:hover {
+        .btn-action:hover {
             background-color: var(--primary-hover);
         }
 
-        .btn-add:active {
+        .btn-action:active {
             transform: scale(0.98);
         }
 
@@ -236,6 +236,11 @@
             font-size: 14px;
             padding: 20px 0;
         }
+
+        .setup-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
     </style>
 </head>
 <body>
@@ -243,51 +248,92 @@
 <div class="container">
     <div class="header">
         <h1>🏡 Family Hub</h1>
-        <p>จัดการภารกิจครอบครัวด้วยรหัสบ้านกลาง</p>
+        <p id="subTitle">จัดการภารกิจครอบครัวอัจฉริยะ</p>
     </div>
 
-    <div class="form-group">
-        <label for="taskInput">ชื่องาน / ภารกิจ</label>
-        <input type="text" id="taskInput" placeholder="เช่น ซื้อของเข้าบ้าน, รดน้ำต้นไม้...">
-    </div>
-
-    <div class="form-group">
-        <label for="assigneeInput">ผู้รับผิดชอบ (พิมพ์ชื่อเอง)</label>
-        <input type="text" id="assigneeInput" placeholder="เช่น คุณพ่อ, น้องพรีม...">
-    </div>
-
-    <div class="form-group">
-        <label for="mateCodeInput">Mate Code (รหัสบ้าน / บริษัท)</label>
-        <input type="password" id="mateCodeInput" placeholder="กรอกรหัสผ่านส่วนกลาง">
-        <div class="hint">🔑 ใช้รหัสเดียวกันทั้งบ้านหรือบริษัทเพื่อเพิ่มงาน</div>
-    </div>
-
-    <div class="form-group">
-        <label>ระดับความสำคัญ</label>
-        <div class="radio-grid">
-            <label class="radio-card">
-                <input type="radio" name="priority" value="ปกติ" checked> ปกติ
-            </label>
-            <label class="radio-card">
-                <input type="radio" name="priority" value="ด่วน!"> ด่วน 🔥
-            </label>
+    <!-- ส่วนตั้งค่ารหัส (แสดงเฉพาะตอนยังไม่ตั้งค่า) -->
+    <div id="setupSection" class="setup-screen" style="display: none;">
+        <div class="form-group" style="text-align: left;">
+            <label for="customCodeInput">ตั้งค่า Mate Code ส่วนตัวของคุณ</label>
+            <input type="password" id="customCodeInput" placeholder="กรอกรหัสผ่านที่ต้องการ (เช่น 1234 หรือรหัสบ้านคุณ)">
+            <div class="hint">💡 สร้างรหัสผ่านนี้ไว้ใช้เพิ่ม/จัดการงานในบ้านหรือบริษัทของคุณ</div>
         </div>
+        <button class="btn-action" onclick="saveCustomCode()">บันทึกรหัสเริ่มต้น</button>
     </div>
 
-    <button class="btn-add" onclick="addTask()">เพิ่มภารกิจใหม่</button>
+    <!-- ส่วนจัดการงาน (แสดงเมื่อตั้งรหัสแล้ว) -->
+    <div id="taskSection" style="display: none;">
+        <div class="form-group">
+            <label for="taskInput">ชื่องาน / ภารกิจ</label>
+            <input type="text" id="taskInput" placeholder="เช่น ซื้อของเข้าบ้าน, รดน้ำต้นไม้...">
+        </div>
 
-    <div class="divider"></div>
+        <div class="form-group">
+            <label for="assigneeInput">ผู้รับผิดชอบ (พิมพ์ชื่อเอง)</label>
+            <input type="text" id="assigneeInput" placeholder="เช่น คุณพ่อ, น้องพรีม...">
+        </div>
 
-    <ul id="taskList">
-        <!-- รายการจะแสดงที่นี่ -->
-    </ul>
+        <div class="form-group">
+            <label for="mateCodeInput">Mate Code (ยืนยันรหัส)</label>
+            <input type="password" id="mateCodeInput" placeholder="กรอกรหัส Mate Code ของคุณ">
+            <div class="hint">🔑 ใส่รหัสที่คุณตั้งไว้เพื่อยืนยันการเพิ่มงาน</div>
+        </div>
+
+        <div class="form-group">
+            <label>ระดับความสำคัญ</label>
+            <div class="radio-grid">
+                <label class="radio-card">
+                    <input type="radio" name="priority" value="ปกติ" checked> ปกติ
+                </label>
+                <label class="radio-card">
+                    <input type="radio" name="priority" value="ด่วน!"> ด่วน 🔥
+                </label>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="addTask()">เพิ่มภารกิจใหม่</button>
+
+        <div class="divider"></div>
+
+        <ul id="taskList">
+            <!-- รายการจะแสดงที่นี่ -->
+        </ul>
+    </div>
 </div>
 
 <script>
-    // 🏠 กำหนด Mate Code ส่วนกลางสำหรับบ้านหรือบริษัทนี้ (สามารถเปลี่ยนรหัสตรงนี้ได้ตามต้องการ)
-    const SHARED_MATE_CODE = "family2024";
+    document.addEventListener('DOMContentLoaded', () => {
+        checkMateCodeSetup();
+    });
 
-    document.addEventListener('DOMContentLoaded', loadTasks);
+    function checkMateCodeSetup() {
+        const savedCode = localStorage.getItem('userCustomMateCode');
+        const setupSection = document.getElementById('setupSection');
+        const taskSection = document.getElementById('taskSection');
+        const subTitle = document.getElementById('subTitle');
+
+        if (!savedCode) {
+            setupSection.style.display = 'block';
+            taskSection.style.display = 'none';
+            subTitle.textContent = 'กรุณาสร้าง Mate Code เพื่อเริ่มต้นใช้งาน';
+        } else {
+            setupSection.style.display = 'none';
+            taskSection.style.display = 'block';
+            subTitle.textContent = 'จัดการภารกิจครอบครัวด้วย Mate Code ส่วนตัว';
+            loadTasks();
+        }
+    }
+
+    function saveCustomCode() {
+        const inputCode = document.getElementById('customCodeInput').value.trim();
+        if (inputCode === "") {
+            alert("กรุณากรอกรหัส Mate Code ก่อนครับ");
+            return;
+        }
+        localStorage.setItem('userCustomMateCode', inputCode);
+        alert("🎉 สร้าง Mate Code สำเร็จ!");
+        checkMateCodeSetup();
+    }
 
     function addTask() {
         const taskInput = document.getElementById('taskInput');
@@ -304,9 +350,10 @@
             return;
         }
 
-        // ตรวจสอบ Mate Code ส่วนกลาง
-        if (code !== SHARED_MATE_CODE) {
-            alert("❌ Mate Code ไม่ถูกต้อง! กรุณาตรวจสอบรหัสของบ้านหรือบริษัทคุณ");
+        // ตรวจสอบกับ Custom Mate Code ที่ผู้ใช้ตั้งไว้
+        const savedCode = localStorage.getItem('userCustomMateCode');
+        if (code !== savedCode) {
+            alert("❌ Mate Code ไม่ถูกต้อง!");
             return;
         }
 
@@ -320,9 +367,9 @@
         saveTaskToLocalStorage(task);
         renderTask(task);
 
-        // รีเซ็ตฟอร์ม (เก็บช่องรหัสไว้เพื่อให้กรอกครั้งเดียวสะดวกขึ้น หรือจะเคลียร์ก็ได้ครับ)
         taskInput.value = "";
         assigneeInput.value = "";
+        mateCodeInput.value = "";
         checkEmptyState();
     }
 
@@ -355,13 +402,16 @@
     }
 
     function saveTaskToLocalStorage(task) {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksCustomCode')) || [];
         tasks.push(task);
-        localStorage.setItem('familyTasksSharedCode', JSON.stringify(tasks));
+        localStorage.setItem('familyTasksCustomCode', JSON.stringify(tasks));
     }
 
     function loadTasks() {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksCustomCode')) || [];
+        const taskList = document.getElementById('taskList');
+        taskList.innerHTML = ""; //เคลียร์ก่อนโหลดใหม่
+        
         if (tasks.length === 0) {
             showEmptyState();
         } else {
@@ -370,9 +420,9 @@
     }
 
     function deleteTask(id) {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksCustomCode')) || [];
         tasks = tasks.filter(task => task.id !== id);
-        localStorage.setItem('familyTasksSharedCode', JSON.stringify(tasks));
+        localStorage.setItem('familyTasksCustomCode', JSON.stringify(tasks));
         
         const li = document.querySelector(`li[data-id='${id}']`);
         if (li) li.remove();
@@ -386,7 +436,7 @@
     }
 
     function checkEmptyState() {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksCustomCode')) || [];
         if (tasks.length === 0) {
             showEmptyState();
         }
