@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Family Tasks & Mate Code</title>
+    <title>Family Tasks & Shared Mate Code</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -243,7 +243,7 @@
 <div class="container">
     <div class="header">
         <h1>🏡 Family Hub</h1>
-        <p>จัดการภารกิจครอบครัวด้วย Mate Code ส่วนตัว</p>
+        <p>จัดการภารกิจครอบครัวด้วยรหัสบ้านกลาง</p>
     </div>
 
     <div class="form-group">
@@ -257,9 +257,9 @@
     </div>
 
     <div class="form-group">
-        <label for="mateCodeInput">Mate Code (รหัสคู่หู)</label>
-        <input type="password" id="mateCodeInput" placeholder="กรอกรหัสประจำตัว">
-        <div class="hint">🔒 รหัสต้องถูกต้องตามชื่อที่ระบุจึงจะเพิ่มงานได้</div>
+        <label for="mateCodeInput">Mate Code (รหัสบ้าน / บริษัท)</label>
+        <input type="password" id="mateCodeInput" placeholder="กรอกรหัสผ่านส่วนกลาง">
+        <div class="hint">🔑 ใช้รหัสเดียวกันทั้งบ้านหรือบริษัทเพื่อเพิ่มงาน</div>
     </div>
 
     <div class="form-group">
@@ -284,13 +284,8 @@
 </div>
 
 <script>
-    // ฐานข้อมูลรหัส Mate Code (สามารถปรับเปลี่ยนหรือเพิ่มชื่อได้ตามต้องการ)
-    const mateCodes = {
-        "คุณพ่อ": "dad123",
-        "คุณแม่": "mom456",
-        "น้องพรีม": "preem789",
-        "ลูก": "kid000"
-    };
+    // 🏠 กำหนด Mate Code ส่วนกลางสำหรับบ้านหรือบริษัทนี้ (สามารถเปลี่ยนรหัสตรงนี้ได้ตามต้องการ)
+    const SHARED_MATE_CODE = "family2024";
 
     document.addEventListener('DOMContentLoaded', loadTasks);
 
@@ -309,9 +304,9 @@
             return;
         }
 
-        // ตรวจสอบ Mate Code
-        if (!mateCodes[assignee] || mateCodes[assignee] !== code) {
-            alert("❌ Mate Code ไม่ถูกต้อง หรือไม่ตรงกับชื่อผู้รับผิดชอบ!");
+        // ตรวจสอบ Mate Code ส่วนกลาง
+        if (code !== SHARED_MATE_CODE) {
+            alert("❌ Mate Code ไม่ถูกต้อง! กรุณาตรวจสอบรหัสของบ้านหรือบริษัทคุณ");
             return;
         }
 
@@ -325,16 +320,15 @@
         saveTaskToLocalStorage(task);
         renderTask(task);
 
-        // รีเซ็ตฟอร์ม
+        // รีเซ็ตฟอร์ม (เก็บช่องรหัสไว้เพื่อให้กรอกครั้งเดียวสะดวกขึ้น หรือจะเคลียร์ก็ได้ครับ)
         taskInput.value = "";
-        mateCodeInput.value = "";
+        assigneeInput.value = "";
         checkEmptyState();
     }
 
     function renderTask(task) {
         const taskList = document.getElementById('taskList');
         
-        // ลบข้อความ "ยังไม่มีภารกิจ" ออกถ้ามี
         const emptyMsg = document.getElementById('emptyStateMsg');
         if (emptyMsg) emptyMsg.remove();
 
@@ -361,13 +355,13 @@
     }
 
     function saveTaskToLocalStorage(task) {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksModern')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
         tasks.push(task);
-        localStorage.setItem('familyTasksModern', JSON.stringify(tasks));
+        localStorage.setItem('familyTasksSharedCode', JSON.stringify(tasks));
     }
 
     function loadTasks() {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksModern')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
         if (tasks.length === 0) {
             showEmptyState();
         } else {
@@ -376,9 +370,9 @@
     }
 
     function deleteTask(id) {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksModern')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
         tasks = tasks.filter(task => task.id !== id);
-        localStorage.setItem('familyTasksModern', JSON.stringify(tasks));
+        localStorage.setItem('familyTasksSharedCode', JSON.stringify(tasks));
         
         const li = document.querySelector(`li[data-id='${id}']`);
         if (li) li.remove();
@@ -392,7 +386,7 @@
     }
 
     function checkEmptyState() {
-        let tasks = JSON.parse(localStorage.getItem('familyTasksModern')) || [];
+        let tasks = JSON.parse(localStorage.getItem('familyTasksSharedCode')) || [];
         if (tasks.length === 0) {
             showEmptyState();
         }
