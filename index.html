@@ -2,15 +2,20 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Just Studio</title>
 <meta name="description" content="Just Studio บริษัทแม่ของ W.W.N (Worldwide News)">
 <meta property="og:title" content="Just Studio">
 <meta property="og:description" content="บริษัทแม่ของ W.W.N (Worldwide News)">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<script src="js/main.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff;--bg2:#f8fafc;--card:#ffffff;--line:#e2e8f0;
@@ -18,7 +23,7 @@
   --radius:20px;--max:1100px
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -34,17 +39,20 @@ h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
 /* Header */
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.02)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.02)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.05em}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;white-space:nowrap;font-weight:700;font-size:18px;letter-spacing:.05em}
 .logo img{height:38px;width:auto;border-radius:8px}
 .menu{display:flex;gap:24px;align-items:center}
-.menu a{font-size:15px;color:var(--muted)}
+.menu a{font-size:15px;color:var(--muted);white-space:nowrap;padding:8px 0}
+.nav-right{display:flex;align-items:center;gap:24px}
+.menu-btn{display:none}
+.logo{min-height:44px}
 .menu a:hover{color:var(--text)}
 
 /* Language Switcher Button */
-.lang-btn{background:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;color:var(--text);transition:.2s}
-.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn{background:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;color:var(--text);transition:.2s;min-height:40px;min-width:48px}
+@media(hover:hover){.lang-btn:hover{border-color:var(--accent);color:var(--accent)}}
 
 /* Hero */
 .hero{min-height:90vh;display:flex;align-items:center;padding-top:72px;overflow:hidden}
@@ -54,23 +62,28 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s;background
 .hero h1 span{background:linear-gradient(90deg,var(--accent),#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:clamp(17px,2.2vw,22px);margin-bottom:38px}
 .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
-.stats{display:flex;gap:44px;margin-top:60px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;margin-top:60px;flex-wrap:wrap;min-height:61px}
 .stats b{display:block;font-size:28px;font-weight:600;color:var(--text);line-height:1.3}
 .stats span{font-size:14px;color:var(--muted)}
 
 /* Portal Cards Grid (6 ช่อง) */
 #portal{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:40px}
 .portal-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:.25s;box-shadow:0 2px 8px rgba(0,0,0,.03);cursor:pointer;position:relative;overflow:hidden}
 .portal-card:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:0 12px 30px rgba(37,99,235,.1)}
 .portal-icon{font-size:48px;margin-bottom:16px;background:#eff6ff;width:80px;height:80px;border-radius:24px;display:grid;place-items:center}
 .portal-card h3{font-size:20px;margin-bottom:8px;color:var(--text)}
-.portal-card p{color:var(--muted);font-size:14px;margin-bottom:20px;flex:1}
+.portal-card p{text-wrap:pretty;color:var(--muted);font-size:14px;margin-bottom:20px;flex:1}
+/* Badge: Partner with Kina Studio (แบบเดียวกับเว็บหลัก Kina Studio) */
+.kina-partner{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow:hidden;border-radius:999px;padding:4px 12px 4px 6px;margin-bottom:16px;font-size:12px;line-height:1.4;font-weight:600;white-space:nowrap;color:#2f3b28;background:linear-gradient(135deg,#fff6ec 0%,#fde8ee 45%,#e2ecd6 100%);box-shadow:inset 0 0 0 1px rgba(94,126,77,.35),inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px -6px rgba(47,59,40,.45)}
+.kina-partner svg{width:16px;height:16px;flex-shrink:0}
+.kina-partner::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-150%) skewX(-20deg);animation:kina-shine 4.5s ease-in-out infinite}
+@keyframes kina-shine{0%,65%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
 .portal-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--accent);padding:8px 18px;border-radius:999px;background:#eff6ff;transition:.2s}
 .portal-card:hover .portal-btn{background:var(--accent);color:#fff}
 
 /* Brands & Partners */
-.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:44px}
 .brand{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;position:relative;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.02)}
 .brand:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.05)}
 .brand-icon{width:58px;height:58px;border-radius:14px;background:#eff6ff;color:var(--accent);display:grid;place-items:center;font-size:28px;margin-bottom:22px}
@@ -80,16 +93,17 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s;background
 .brand .since b{color:var(--text);font-weight:500}
 .brand p{color:var(--muted);flex:1;margin-bottom:24px}
 .status{position:absolute;top:24px;right:24px;font-size:12px;padding:5px 12px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:500}
-.brand-link{color:var(--accent);font-weight:500}
+.brand-link{color:var(--accent);font-weight:500;align-self:flex-start;padding:9px 0;margin-bottom:-9px}
 
 #brands,#partners{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#brands{border-top:0;border-bottom:0}
 .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:44px}
 .partner{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;align-items:center;gap:20px;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.02)}
 .partner:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.05)}
 .partner-icon{width:52px;height:52px;border-radius:14px;background:#f0fdf4;color:var(--accent2);display:grid;place-items:center;font-size:24px;flex-shrink:0}
 .partner h3{font-size:18px;margin-bottom:4px}
 .partner p{color:var(--muted);font-size:14px;margin-bottom:8px}
-.partner-link{color:var(--accent);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.partner-link{color:var(--accent);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:4px;padding:10px 0;margin-bottom:-10px}
 
 /* Contact */
 .contact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:44px}
@@ -105,10 +119,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:700px){
   section{padding:70px 0}
-  .menu{gap:14px}
-  .menu a{font-size:14px}
-  .stats{gap:28px}
+  .hero{padding-top:120px}
+  .stats{gap:28px;min-height:150px}
 }
+/* มือถือ / แท็บเล็ตจอแคบ: ยุบเมนูเป็นปุ่ม ไม่ให้ทับโลโก้ */
+@media(max-width:760px){
+  .nav-right{gap:10px}
+  .lang-btn{min-height:44px}
+  .menu-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--text);cursor:pointer}
+  .menu-btn svg{width:20px;height:20px}
+  .menu-btn path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+  .menu-btn[aria-expanded=true] path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] path:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded=true] path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(15,23,42,.08);max-height:calc(100vh - 72px);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .menu.open{visibility:visible;opacity:1;transform:none}
+  .menu a{font-size:16px;color:var(--text);padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu a:last-child{border-bottom:0}
+}
+@media(max-width:350px){.wrap{padding:0 16px}.nav-right{gap:6px}.logo{gap:8px;font-size:17px}}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -116,16 +147,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header id="header">
   <div class="wrap nav">
     <a href="index.html" class="logo">
-      <img src="images/logo.png" alt="Just Studio Logo">
+      <img src="images/logo-small.webp" width="38" height="38" alt="">
       <span>JUST STUDIO</span>
     </a>
-    <nav class="menu">
+    <div class="nav-right">
+    <nav class="menu" id="menu">
       <a href="#portal" data-i18n="nav_menu">เมนูด่วน</a>
       <a href="feedback.html" data-i18n="nav_feedback">ติชม</a>
       <a href="#brands" data-i18n="nav_brands">ธุรกิจในเครือ</a>
       <a href="#partners" data-i18n="nav_partners">พาร์ตเนอร์</a>
-      <button class="lang-btn" id="langBtn">EN</button>
     </nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language / เปลี่ยนภาษา">EN</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="เมนู / Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
 
@@ -133,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <span class="eyebrow" data-i18n="hero_eyebrow">Just Studio</span>
     <h1>Just <span>Studio</span></h1>
-    <p class="lead" data-i18n="hero_tagline" id="tagline"></p>
+    <p class="lead" data-i18n="hero_tagline" id="tagline">บริษัทแม่ของ W.W.N (Worldwide News)</p>
     <div class="hero-btns">
       <a href="#portal" class="btn btn-pri" data-i18n="btn_portal">เมนูด่วนทั้งหมด ↓</a>
       <a href="feedback.html" class="btn btn-ghost" data-i18n="btn_feedback_hero">ส่งคำติชม</a>
@@ -192,201 +226,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </footer>
 
-<script>
-(() => {
-  'use strict';
-
-  const I18N = {
-    th: {
-      nav_menu: 'เมนูด่วน',
-      nav_feedback: 'ติชม',
-      nav_brands: 'ธุรกิจในเครือ',
-      nav_partners: 'พาร์ตเนอร์',
-      hero_eyebrow: 'Just Studio',
-      hero_tagline: 'บริษัทแม่ของ W.W.N (Worldwide News)',
-      btn_portal: 'เมนูด่วนทั้งหมด ↓',
-      btn_feedback_hero: 'ส่งคำติชม',
-      portal_eyebrow: 'Quick Access',
-      portal_title: 'เมนูด่วนและช่องทางต่างๆ',
-      portal_lead: 'เลือกหัวข้อที่คุณต้องการตรวจสอบหรือเข้าชมด้านล่าง',
-      brands_eyebrow: 'Our Brands',
-      brands_title: 'ธุรกิจในเครือ',
-      partners_eyebrow: 'Our Partners',
-      partners_title: 'พาร์ตเนอร์ของเรา',
-      partners_lead: 'พันธมิตรผู้ร่วมสนับสนุนและพัฒนาโครงการร่วมกัน',
-      contact_eyebrow: 'Contact',
-      contact_title: 'ติดต่อเรา',
-      footer_sub: 'บริษัทแม่ของ W.W.N',
-      status_active: 'เปิดให้บริการ',
-      launch_date: 'วันเปิดตัว',
-      since_launch: 'นับตั้งแต่เปิดตัว',
-      news_schedule: 'อัปเดตข่าว 06:00 · 12:00 · 18:00',
-      news_desc: 'เว็บข่าวภาษาไทย รวมข่าวโลก ธุรกิจ เทคโนโลยี และวิทยาศาสตร์ อัปเดตวันละ 3 รอบ ติดตามได้ทาง LINE OA @985diaue',
-      partner_desc: 'พาร์ตเนอร์ผู้ร่วมพัฒนาเครือข่ายและระบบดิจิทัล',
-      visit_web: 'เยี่ยมชมเว็บไซต์ ↗',
-      line_label: '@985diaue (LINE ของ W.W.N)',
-      portals: [
-        { title: 'ติชม / Feedback', desc: 'ส่งความคิดเห็น ข้อเสนอแนะ หรือติชมบริการของเรา', icon: '💌', link: 'feedback.html', external: false },
-        { title: 'Announcement', desc: 'ติดตามประกาศและข่าวสารสำคัญจากบริษัท', icon: '📢', link: '#brands', external: false },
-        { title: 'Website', desc: 'เยี่ยมชมเว็บไซต์หลัก W.W.N News และบริการ', icon: '🌐', link: 'https://wwn-news.pages.dev', external: true },
-        { title: 'Update Calendar', desc: 'ตรวจสอบตารางการอัปเดตข่าวสารและกำหนดการ', icon: '📅', link: '#brands', external: false },
-        { title: 'Official Trailer', desc: 'รับชมวิดีโอตัวอย่างและคลิปพิเศษจากเรา', icon: '🎬', link: '#brands', external: false },
-        { title: 'ช่องทางข้อมูลต่างๆ', desc: 'ติดตามพาร์ตเนอร์และช่องทางโซเชียลมีเดีย', icon: '📱', link: '#partners', external: false }
-      ]
-    },
-    en: {
-      nav_menu: 'Menu',
-      nav_feedback: 'Feedback',
-      nav_brands: 'Brands',
-      nav_partners: 'Partners',
-      hero_eyebrow: 'Just Studio',
-      hero_tagline: 'Parent company of W.W.N (Worldwide News)',
-      btn_portal: 'Quick Menu ↓',
-      btn_feedback_hero: 'Send Feedback',
-      portal_eyebrow: 'Quick Access',
-      portal_title: 'Quick Menu & Channels',
-      portal_lead: 'Select a topic or channel you want to access below',
-      brands_eyebrow: 'Our Brands',
-      brands_title: 'Our Brands',
-      partners_eyebrow: 'Our Partners',
-      partners_title: 'Our Partners',
-      partners_lead: 'Strategic partners supporting our ecosystem',
-      contact_eyebrow: 'Contact',
-      contact_title: 'Get in Touch',
-      footer_sub: 'Parent company of W.W.N',
-      status_active: 'Active',
-      launch_date: 'Launch Date',
-      since_launch: 'Since Launch',
-      news_schedule: 'Updates at 06:00 · 12:00 · 18:00',
-      news_desc: 'Thai news portal covering world, business, tech, and science. Updated 3 times daily via LINE OA @985diaue',
-      partner_desc: 'Strategic partner for network and digital systems development',
-      visit_web: 'Visit Website ↗',
-      line_label: '@985diaue (W.W.N LINE)',
-      portals: [
-        { title: 'Feedback / ติชม', desc: 'Send us your feedback, reviews or suggestions', icon: '💌', link: 'feedback.html', external: false },
-        { title: 'Announcement', desc: 'Check out official announcements and updates', icon: '📢', link: '#brands', external: false },
-        { title: 'Website', desc: 'Visit our W.W.N news website and services', icon: '🌐', link: 'https://wwn-news.pages.dev', external: true },
-        { title: 'Update Calendar', desc: 'View our release schedule and updates', icon: '📅', link: '#brands', external: false },
-        { title: 'Official Trailer', desc: 'Watch promotional trailers and special clips', icon: '🎬', link: '#brands', external: false },
-        { title: 'Socials & Partners', desc: 'Connect via partners and social channels', icon: '📱', link: '#partners', external: false }
-      ]
-    }
-  };
-
-  let currentLang = localStorage.getItem('wwn_lang') || 'th';
-
-  const SITE = {
-    email: '',
-    phone: '',
-    lineUrl: 'https://line.me/R/ti/p/@985diaue',
-    brands: [
-      {
-        name: 'W.W.N News',
-        tag: 'Worldwide News',
-        icon: '📰',
-        url: 'https://wwn-news.pages.dev',
-        launched: '2026-09-25'
-      }
-    ],
-    partners: [
-      {
-        name: 'Kina Studio',
-        url: 'https://kinastudio.dpdns.org/',
-        icon: '🤝'
-      }
-    ]
-  };
-
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  
-  const toDate = iso => new Date(iso + 'T00:00:00+07:00');
-  const fmtDate = (iso, lang) => toDate(iso).toLocaleDateString(lang === 'th' ? 'th-TH-u-ca-gregory' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok' });
-  const daysSince = iso => Math.floor((Date.now() - toDate(iso)) / 86400000);
-  
-  const ageText = (iso, lang) => {
-    const d = daysSince(iso);
-    if (d < 0) return lang === 'th' ? `อีก ${-d} วันจะเปิดตัว` : `In ${-d} days`;
-    if (d === 0) return lang === 'th' ? 'เปิดตัววันนี้' : 'Launching today';
-    return lang === 'th' ? `ให้บริการมาแล้ว ${d.toLocaleString('th-TH')} วัน` : `Active for ${d.toLocaleString('en-US')} days`;
-  };
-
-  function updateContent() {
-    const t = I18N[currentLang];
-    document.documentElement.lang = currentLang;
-    
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (t[key]) el.textContent = t[key];
-    });
-
-    $('langBtn').textContent = currentLang === 'th' ? 'EN' : 'TH';
-
-    $('portalGrid').innerHTML = t.portals.map(p => {
-      const action = p.external 
-        ? 'window.open(\'' + esc(p.link) + '\', \'_blank\')' 
-        : 'location.href=\'' + esc(p.link) + '\'';
-      return '<div class="portal-card" onclick="' + action + '">' +
-        '<div class="portal-icon">' + esc(p.icon) + '</div>' +
-        '<h3>' + esc(p.title) + '</h3>' +
-        '<p>' + esc(p.desc) + '</p>' +
-        '<span class="portal-btn">' + (currentLang === 'th' ? 'เข้าชม →' : 'Explore →') + '</span>' +
-      '</div>';
-    }).join('');
-
-    const main = SITE.brands.find(b => b.launched);
-    if (main) {
-      const d = Math.max(daysSince(main.launched), 0);
-      $('stats').innerHTML =
-        '<div><b>' + esc(fmtDate(main.launched, currentLang)) + '</b><span>' + esc(t.launch_date) + ' ' + esc(main.name) + '</span></div>' +
-        '<div><b>' + d.toLocaleString(currentLang === 'th' ? 'th-TH' : 'en-US') + (currentLang === 'th' ? ' วัน' : ' Days') + '</b><span>' + esc(t.since_launch) + '</span></div>' +
-        '<div><b>3 ' + (currentLang === 'th' ? 'รอบ/วัน' : 'Times/day') + '</b><span>' + esc(t.news_schedule) + '</span></div>';
-    }
-
-    $('brandGrid').innerHTML = SITE.brands.map(b =>
-      '<div class="brand">' +
-        '<span class="status">' + esc(t.status_active) + '</span>' +
-        '<div class="brand-icon">' + esc(b.icon) + '</div>' +
-        '<h3>' + esc(b.name) + '</h3>' +
-        '<div class="tag">' + esc(b.tag) + '</div>' +
-        (b.launched ? '<div class="since"><b>' + esc(fmtDate(b.launched, currentLang)) + '</b> · ' + esc(ageText(b.launched, currentLang)) + '</div>' : '') +
-        '<p>' + esc(t.news_desc) + '</p>' +
-        '<a class="brand-link" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(t.visit_web) + '</a>' +
-      '</div>'
-    ).join('');
-
-    $('partnerGrid').innerHTML = SITE.partners.map(p =>
-      '<div class="partner">' +
-        '<div class="partner-icon">' + esc(p.icon) + '</div>' +
-        '<div>' +
-          '<h3>' + esc(p.name) + '</h3>' +
-          '<p>' + esc(t.partner_desc) + '</p>' +
-          '<a class="partner-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t.visit_web) + '</a>' +
-        '</div>' +
-      '</div>'
-    ).join('');
-
-    const contacts = [
-      SITE.lineUrl && { ico: '💬', label: 'LINE Official', value: t.line_label, href: SITE.lineUrl },
-      SITE.email && { ico: '✉️', label: currentLang === 'th' ? 'อีเมล' : 'Email', value: SITE.email, href: 'mailto:' + SITE.email },
-      SITE.phone && { ico: '📞', label: currentLang === 'th' ? 'โทรศัพท์' : 'Phone', value: SITE.phone, href: 'tel:' + SITE.phone.replace(/[^\d+]/g, '') }
-    ].filter(Boolean);
-
-    $('contactList').innerHTML = contacts.map(c => {
-      const ext = c.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '';
-      return '<a class="cinfo" href="' + esc(c.href) + '"' + ext + '><span class="ico">' + c.ico + '</span><div><small>' + esc(c.label) + '</small><b>' + esc(c.value) + '</b></div></a>';
-    }).join('');
-  }
-
-  $('langBtn').onclick = () => {
-    currentLang = currentLang === 'th' ? 'en' : 'th';
-    localStorage.setItem('wwn_lang', currentLang);
-    updateContent();
-  };
-
-  $('year').textContent = new Date().getFullYear();
-  updateContent();
-})();
-</script>
 </body>
 </html>
