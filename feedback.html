@@ -2,9 +2,14 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ติชม / Feedback — Just Studio</title>
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<script src="js/feedback.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,12 +24,12 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}
 .logo img{height:38px;width:auto;border-radius:8px}
-.back-btn{font-size:14px;color:var(--muted);font-weight:500;transition:.2s}
+.back-btn{white-space:nowrap;padding:10px 0;font-size:14px;color:var(--muted);font-weight:500;transition:.2s}
 .back-btn:hover{color:var(--accent)}
 
-main{padding:140px 0 80px}
+main.wrap{padding-top:120px;padding-bottom:80px}
 .feedback-container{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px;box-shadow:0 4px 20px rgba(0,0,0,.03)}
 .eyebrow{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 h1{font-size:clamp(26px,4vw,36px);margin-bottom:10px;font-weight:600}
@@ -39,6 +44,12 @@ textarea.form-control{resize:vertical;min-height:120px}
 .form-success{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:16px;border-radius:12px;margin-bottom:20px;font-weight:500;text-align:center}
 
 footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){
+  main.wrap{padding:96px 16px 56px}
+  .logo,.back-btn{min-height:44px}
+  .feedback-container{padding:28px 20px}
+  .form-control{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -46,7 +57,7 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
 <header>
   <div class="wrap nav">
     <a href="index.html" class="logo">
-      <img src="images/logo.png" alt="Just Studio Logo">
+      <img src="images/logo-small.webp" width="38" height="38" alt="">
       <span>JUST STUDIO</span>
     </a>
     <a href="index.html" class="back-btn">← กลับหน้าแรก</a>
@@ -64,11 +75,11 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
     <form id="feedbackForm">
       <div class="form-group">
         <label for="fname">ชื่อของคุณ (ไม่จำเป็นต้องใส่ก็ได้)</label>
-        <input type="text" id="fname" class="form-control" placeholder="เช่น ผู้เยี่ยมชมทั่วไป">
+        <input type="text" id="fname" class="form-control" maxlength="80" autocomplete="name" placeholder="เช่น ผู้เยี่ยมชมทั่วไป">
       </div>
       <div class="form-group">
         <label for="fmsg">ข้อความติชมหรือข้อเสนอแนะ *</label>
-        <textarea id="fmsg" class="form-control" required placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+        <textarea id="fmsg" class="form-control" maxlength="2000" required placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
       </div>
       <button type="submit" class="btn">ส่งข้อความ</button>
     </form>
@@ -81,14 +92,5 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
   </div>
 </footer>
 
-<script>
-document.getElementById('feedbackForm').onsubmit = (e) => {
-  e.preventDefault();
-  document.getElementById('formSuccess').style.display = 'block';
-  document.getElementById('feedbackForm').reset();
-  setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 5000);
-};
-document.getElementById('year').textContent = new Date().getFullYear();
-</script>
 </body>
 </html>
