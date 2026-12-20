@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<script src="js/feedback.js?v=1" defer></script>
+<script src="js/feedback.js?v=2" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
     <h1>ติชม / แสดงความคิดเห็น</h1>
     <p class="lead">ความคิดเห็นของคุณมีความสำคัญในการพัฒนาบริการของเราให้ดียิ่งขึ้น</p>
     
-    <div class="form-success" id="formSuccess">ขอบคุณสำหรับความคิดเห็นของคุณ เราได้รับข้อมูลเรียบร้อยแล้วครับ!</div>
+    <div class="form-success" id="formSuccess" role="status">เปิด LINE ให้แล้ว กด "ส่ง" ในแชทเพื่อส่งข้อความถึงเรา</div>
     
     <form id="feedbackForm">
       <div class="form-group">
@@ -79,9 +79,9 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
       </div>
       <div class="form-group">
         <label for="fmsg">ข้อความติชมหรือข้อเสนอแนะ *</label>
-        <textarea id="fmsg" class="form-control" maxlength="2000" required placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+        <textarea id="fmsg" class="form-control" maxlength="500" required placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
       </div>
-      <button type="submit" class="btn">ส่งข้อความ</button>
+      <button type="submit" class="btn">ส่งผ่าน LINE</button>
     </form>
   </div>
 </main>
