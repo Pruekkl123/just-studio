@@ -69,16 +69,6 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.25s;background
 .portal-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--accent);padding:8px 18px;border-radius:999px;background:#eff6ff;transition:.2s}
 .portal-card:hover .portal-btn{background:var(--accent);color:#fff}
 
-/* Feedback Form Section */
-#feedback{background:var(--bg)}
-.feedback-container{max-width:680px;margin:40px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px;box-shadow:0 4px 20px rgba(0,0,0,.03)}
-.form-group{margin-bottom:20px}
-.form-group label{display:block;font-size:14px;font-weight:500;margin-bottom:8px;color:var(--text)}
-.form-control{width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:var(--bg2);color:var(--text);transition:.2s}
-.form-control:focus{outline:none;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 4px rgba(37,99,235,.1)}
-textarea.form-control{resize:vertical;min-height:120px}
-.form-success{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:16px;border-radius:12px;margin-bottom:20px;font-weight:500;text-align:center}
-
 /* Brands & Partners */
 .brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px}
 .brand{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;position:relative;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.02)}
@@ -125,13 +115,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header id="header">
   <div class="wrap nav">
-    <a href="#top" class="logo">
+    <a href="index.html" class="logo">
       <img src="images/logo.png" alt="Just Studio Logo">
       <span>JUST STUDIO</span>
     </a>
     <nav class="menu">
       <a href="#portal" data-i18n="nav_menu">เมนูด่วน</a>
-      <a href="#feedback" data-i18n="nav_feedback">ติชม</a>
+      <a href="feedback.html" data-i18n="nav_feedback">ติชม</a>
       <a href="#brands" data-i18n="nav_brands">ธุรกิจในเครือ</a>
       <a href="#partners" data-i18n="nav_partners">พาร์ตเนอร์</a>
       <button class="lang-btn" id="langBtn">EN</button>
@@ -146,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lead" data-i18n="hero_tagline" id="tagline"></p>
     <div class="hero-btns">
       <a href="#portal" class="btn btn-pri" data-i18n="btn_portal">เมนูด่วนทั้งหมด ↓</a>
-      <a href="#feedback" class="btn btn-ghost" data-i18n="btn_feedback_hero">ส่งคำติชม</a>
+      <a href="feedback.html" class="btn btn-ghost" data-i18n="btn_feedback_hero">ส่งคำติชม</a>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -161,31 +151,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="lead" data-i18n="portal_lead">เลือกหัวข้อที่คุณต้องการตรวจสอบหรือเข้าชมด้านล่าง</p>
     </div>
     <div class="portal-grid" id="portalGrid"></div>
-  </div>
-</section>
-
-<!-- ส่วนฟอร์มติชม (Feedback Form) -->
-<section id="feedback">
-  <div class="wrap">
-    <div style="text-align: center;">
-      <span class="eyebrow" data-i18n="feedback_eyebrow">Feedback</span>
-      <h2 data-i18n="feedback_title">ติชม / แสดงความคิดเห็น</h2>
-      <p class="lead" style="margin: 0 auto;" data-i18n="feedback_lead">ความคิดเห็นของคุณมีความสำคัญในการพัฒนาบริการของเราให้ดียิ่งขึ้น</p>
-    </div>
-    <div class="feedback-container">
-      <div class="form-success" id="formSuccess" data-i18n="form_success">ขอบคุณสำหรับความคิดเห็นของคุณ เราได้รับข้อมูลเรียบร้อยแล้วครับ!</div>
-      <form id="feedbackForm">
-        <div class="form-group">
-          <label for="fname" data-i18n="form_name_label">ชื่อของคุณ (ไม่จำเป็นต้องใส่ก็ได้)</label>
-          <input type="text" id="fname" class="form-control" placeholder="เช่น ผู้เยี่ยมชมทั่วไป">
-        </div>
-        <div class="form-group">
-          <label for="fmsg" data-i18n="form_msg_label">ข้อความติชมหรือข้อเสนอแนะ *</label>
-          <textarea id="fmsg" class="form-control" required placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-pri" style="width: 100%; justify-content: center;" data-i18n="form_submit">ส่งข้อความ</button>
-      </form>
-    </div>
   </div>
 </section>
 
@@ -244,13 +209,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       portal_eyebrow: 'Quick Access',
       portal_title: 'เมนูด่วนและช่องทางต่างๆ',
       portal_lead: 'เลือกหัวข้อที่คุณต้องการตรวจสอบหรือเข้าชมด้านล่าง',
-      feedback_eyebrow: 'Feedback',
-      feedback_title: 'ติชม / แสดงความคิดเห็น',
-      feedback_lead: 'ความคิดเห็นของคุณมีความสำคัญในการพัฒนาบริการของเราให้ดียิ่งขึ้น',
-      form_name_label: 'ชื่อของคุณ (ไม่จำเป็นต้องใส่ก็ได้)',
-      form_msg_label: 'ข้อความติชมหรือข้อเสนอแนะ *',
-      form_submit: 'ส่งข้อความ',
-      form_success: 'ขอบคุณสำหรับความคิดเห็นของคุณ เราได้รับข้อมูลเรียบร้อยแล้วครับ!',
       brands_eyebrow: 'Our Brands',
       brands_title: 'ธุรกิจในเครือ',
       partners_eyebrow: 'Our Partners',
@@ -268,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       visit_web: 'เยี่ยมชมเว็บไซต์ ↗',
       line_label: '@985diaue (LINE ของ W.W.N)',
       portals: [
-        { title: 'ติชม / Feedback', desc: 'ส่งความคิดเห็น ข้อเสนอแนะ หรือติชมบริการของเรา', icon: '💌', link: '#feedback', external: false },
+        { title: 'ติชม / Feedback', desc: 'ส่งความคิดเห็น ข้อเสนอแนะ หรือติชมบริการของเรา', icon: '💌', link: 'feedback.html', external: false },
         { title: 'Announcement', desc: 'ติดตามประกาศและข่าวสารสำคัญจากบริษัท', icon: '📢', link: '#brands', external: false },
         { title: 'Website', desc: 'เยี่ยมชมเว็บไซต์หลัก W.W.N News และบริการ', icon: '🌐', link: 'https://wwn-news.pages.dev', external: true },
         { title: 'Update Calendar', desc: 'ตรวจสอบตารางการอัปเดตข่าวสารและกำหนดการ', icon: '📅', link: '#brands', external: false },
@@ -288,13 +246,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       portal_eyebrow: 'Quick Access',
       portal_title: 'Quick Menu & Channels',
       portal_lead: 'Select a topic or channel you want to access below',
-      feedback_eyebrow: 'Feedback',
-      feedback_title: 'Send Feedback / Review',
-      feedback_lead: 'Your feedback is valuable in helping us improve our services.',
-      form_name_label: 'Your Name (Optional)',
-      form_msg_label: 'Your Feedback or Suggestion *',
-      form_submit: 'Submit Message',
-      form_success: 'Thank you for your feedback! We have received your message.',
       brands_eyebrow: 'Our Brands',
       brands_title: 'Our Brands',
       partners_eyebrow: 'Our Partners',
@@ -312,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       visit_web: 'Visit Website ↗',
       line_label: '@985diaue (W.W.N LINE)',
       portals: [
-        { title: 'Feedback / ติชม', desc: 'Send us your feedback, reviews or suggestions', icon: '💌', link: '#feedback', external: false },
+        { title: 'Feedback / ติชม', desc: 'Send us your feedback, reviews or suggestions', icon: '💌', link: 'feedback.html', external: false },
         { title: 'Announcement', desc: 'Check out official announcements and updates', icon: '📢', link: '#brands', external: false },
         { title: 'Website', desc: 'Visit our W.W.N news website and services', icon: '🌐', link: 'https://wwn-news.pages.dev', external: true },
         { title: 'Update Calendar', desc: 'View our release schedule and updates', icon: '📅', link: '#brands', external: false },
@@ -371,7 +322,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     $('langBtn').textContent = currentLang === 'th' ? 'EN' : 'TH';
 
-    // Portal Cards (6 ช่อง)
     $('portalGrid').innerHTML = t.portals.map(p => {
       const action = p.external 
         ? 'window.open(\'' + esc(p.link) + '\', \'_blank\')' 
@@ -427,14 +377,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       return '<a class="cinfo" href="' + esc(c.href) + '"' + ext + '><span class="ico">' + c.ico + '</span><div><small>' + esc(c.label) + '</small><b>' + esc(c.value) + '</b></div></a>';
     }).join('');
   }
-
-  // จัดการฟอร์มส่งข้อความ
-  $('feedbackForm').onsubmit = (e) => {
-    e.preventDefault();
-    $('formSuccess').style.display = 'block';
-    $('feedbackForm').reset();
-    setTimeout(() => { $('formSuccess').style.display = 'none'; }, 5000);
-  };
 
   $('langBtn').onclick = () => {
     currentLang = currentLang === 'th' ? 'en' : 'th';
