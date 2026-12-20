@@ -27,7 +27,7 @@
 | `js/main.js` | ข้อความสองภาษา ลิงก์ และการทำงานของหน้าแรก |
 | `js/feedback.js` | การทำงานของหน้าติชม |
 | `images/` | โลโก้ ไอคอน และป้ายพาร์ตเนอร์ |
-| `_headers` | Security headers และ cache (มีผลบน Cloudflare Pages) |
+| `_headers` | Security headers และ cache (มีผลบน Cloudflare) |
 
 ## แก้ไขเนื้อหา
 
@@ -47,11 +47,9 @@ python3 -m http.server 8000
 
 แล้วเปิด http://localhost:8000
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-1. เชื่อม repo นี้กับ Cloudflare Pages
-2. ตั้ง Framework preset เป็น **None** เว้น Build command ว่าง และตั้ง Build output directory เป็น `/`
-3. ทุกครั้งที่ merge เข้า `main` เว็บจะอัปเดตอัตโนมัติ
+repo นี้เชื่อมกับ Worker ชื่อ `just-studio` ผ่าน Workers Builds ไว้แล้ว ทุกครั้งที่ merge เข้า `main` เว็บจะ build และอัปเดตอัตโนมัติ ดูผลได้ที่เครื่องหมายถูกข้าง commit หรือใน Cloudflare Dashboard
 
 ## Partner
 
