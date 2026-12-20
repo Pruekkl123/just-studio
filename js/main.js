@@ -87,7 +87,12 @@
     }
   };
 
-  let currentLang = localStorage.getItem('wwn_lang') || 'th';
+  // บางเบราว์เซอร์ (โหมดส่วนตัว) ปิด localStorage ต้องไม่ทำให้ทั้งหน้าพัง
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+  };
+  let currentLang = store.get('wwn_lang') === 'en' ? 'en' : 'th';
 
   const SITE = {
     email: '',
@@ -176,8 +181,8 @@
         '<div class="partner-icon">' + esc(p.icon) + '</div>' +
         '<div>' +
           '<h3>' + esc(p.name) + '</h3>' +
-          '<p>' + esc(t.partner_desc) + '</p>' +
-          '<a class="partner-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t.visit_web) + '</a>' +
+          '<p>' + esc((currentLang === 'th' && p.desc) || t.partner_desc) + '</p>' +
+          (p.url ? '<a class="partner-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t.visit_web) + '</a>' : '') +
         '</div>' +
       '</div>'
     ).join('');
@@ -196,7 +201,7 @@
 
   $('langBtn').onclick = () => {
     currentLang = currentLang === 'th' ? 'en' : 'th';
-    localStorage.setItem('wwn_lang', currentLang);
+    store.set('wwn_lang', currentLang);
     updateContent();
   };
 
@@ -212,4 +217,15 @@
 
   $('year').textContent = new Date().getFullYear();
   updateContent();
+
+  // ข้อมูลที่แก้จากหลังบ้าน (Admin > จัดการ Just Studio) ถ้าโหลดไม่ได้จะใช้ค่าในไฟล์นี้
+  const httpUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+  fetch('https://wwn-news.pages.dev/just-studio.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || typeof d !== 'object') return;
+    if (typeof d.tagline === 'string' && d.tagline.trim()) I18N.th.hero_tagline = d.tagline.trim();
+    if (Array.isArray(d.partners) && d.partners.length) {
+      SITE.partners = d.partners.filter(p => p && p.name).map(p => ({ name: p.name, url: httpUrl(p.url), desc: p.desc || '', icon: '🤝' }));
+    }
+    updateContent();
+  }).catch(() => {});
 })();
