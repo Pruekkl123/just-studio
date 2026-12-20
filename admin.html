@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel — Just Studio & W.W.N</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--line:#e2e8f0;--text:#0f172a;
+  --muted:#64748b;--accent:#2563eb;--accent2:#16a34a;--danger:#dc2626;
+  --radius:16px;--max:900px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-weight:300;padding:40px 20px}
+.wrap{max-width:var(--max);margin:0 auto}
+
+/* Login Box */
+#loginScreen{max-width:400px;margin:80px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px;box-shadow:0 4px 20px rgba(0,0,0,.03);text-align:center}
+#loginScreen h1{font-size:24px;margin-bottom:8px}
+#loginScreen p{color:var(--muted);font-size:14px;margin-bottom:24px}
+
+/* Admin Dashboard */
+#adminPanel{display:none}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;background:var(--card);padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius)}
+header h1{font-size:20px}
+.logout-btn{background:#fee2e2;color:var(--danger);border:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:500;font-family:inherit;font-size:13px}
+
+.tabs{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--line);padding:10px 20px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:500;font-size:14px;color:var(--muted);transition:.2s}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.02)}
+.card h2{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.form-control{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;background:var(--bg);color:var(--text);transition:.2s}
+.form-control:focus{outline:none;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+textarea.form-control{resize:vertical;min-height:100px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:500;font-size:14px;border:none;cursor:pointer;background:var(--accent);color:#fff;transition:.2s}
+.btn:hover{opacity:.9}
+.btn-success{background:var(--accent2)}
+
+.alert{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:14px;font-weight:500}
+
+.item-list{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px;margin-bottom:8px;font-size:14px}
+.del-btn{background:#fee2e2;color:var(--danger);border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- หน้าเข้าสู่ระบบ -->
+  <div id="loginScreen">
+    <h1>Admin Panel</h1>
+    <p>กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบ (รหัสผ่านเริ่มต้น: 1234)</p>
+    <div class="alert" id="loginError" style="background:#ffeeef;border-color:#fecaca;color:#991b1b">รหัสผ่านไม่ถูกต้อง</div>
+    <form id="loginForm">
+      <div class="form-group" style="text-align:left">
+        <label>รหัสผ่าน (Passcode)</label>
+        <input type="password" id="passcode" class="form-control" required placeholder="••••">
+      </div>
+      <button type="submit" class="btn" style="width:100%">เข้าสู่ระบบ</button>
+    </form>
+  </div>
+
+  <!-- แผงควบคุมแอดมิน -->
+  <div id="adminPanel">
+    <header>
+      <h1>🛠️ Just Studio & W.W.N Control Center</h1>
+      <button class="logout-btn" id="logoutBtn">ออกจากระบบ</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tabWwn', this)">📰 จัดการข่าว W.W.N</button>
+      <button class="tab-btn" onclick="switchTab('tabJust', this)">🏢 ตั้งค่า Just Studio</button>
+    </div>
+
+    <div class="alert" id="saveAlert">บันทึกข้อมูลเรียบร้อยแล้ว!</div>
+
+    <!-- Tab 1: W.W.N News -->
+    <div id="tabWwn" class="tab-content">
+      <div class="card">
+        <h2>เพิ่มข่าวสารใหม่ (W.W.N News)</h2>
+        <form id="newsForm">
+          <div class="form-group">
+            <label>หัวข้อข่าว</label>
+            <input type="text" id="newsTitle" class="form-control" required placeholder="เช่น สรุปเทรนด์เทคโนโลยีประจำสัปดาห์">
+          </div>
+          <div class="form-group">
+            <label>หมวดหมู่ (Category)</label>
+            <input type="text" id="newsCat" class="form-control" required placeholder="เช่น Technology / Global News">
+          </div>
+          <div class="form-group">
+            <label>รอบเวลาอัปเดต</label>
+            <input type="text" id="newsTime" class="form-control" required placeholder="เช่น รอบ 12:00 น.">
+          </div>
+          <div class="form-group">
+            <label>เนื้อหาย่อ</label>
+            <textarea id="newsDesc" class="form-control" required placeholder="รายละเอียดสั้นๆ ของข่าว..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-success">+ เพิ่มข่าวสาร</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>รายการข่าวทั้งหมดในระบบ</h2>
+        <div class="item-list" id="newsList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Just Studio Settings -->
+    <div id="tabJust" class="tab-content" style="display:none">
+      <div class="card">
+        <h2>ตั้งค่าข้อมูลบริษัท Just Studio</h2>
+        <form id="justForm">
+          <div class="form-group">
+            <label>Tagline (คำโปรยหน้าเว็บ)</label>
+            <input type="text" id="justTagline" class="form-control" value="บริษัทแม่ของ W.W.N (Worldwide News)">
+          </div>
+          <div class="form-group">
+            <label>LINE OA Link</label>
+            <input type="text" id="justLine" class="form-control" value="https://line.me/R/ti/p/@985diaue">
+          </div>
+          <button type="submit" class="btn btn-success">บันทึกการตั้งค่า</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ระบบล็อกอินง่ายๆ
+const PIN = '1234';
+if(localStorage.getItem('admin_auth') === 'true') {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminPanel').style.display = 'block';
+  loadData();
+}
+
+document.getElementById('loginForm').onsubmit = (e) => {
+  e.preventDefault();
+  if(document.getElementById('passcode').value === PIN) {
+    localStorage.setItem('admin_auth', 'true');
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    loadData();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+};
+
+document.getElementById('logoutBtn').onclick = () => {
+  localStorage.removeItem('admin_auth');
+  location.reload();
+};
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).style.display = 'block';
+  btn.classList.add('active');
+}
+
+function showAlert() {
+  const al = document.getElementById('saveAlert');
+  al.style.display = 'block';
+  setTimeout(() => al.style.display = 'none', 3000);
+}
+
+// จัดการข้อมูลข่าว W.W.N
+let newsData = JSON.parse(localStorage.getItem('wwn_news')) || [
+  { title: 'สรุปประเด็นร้อนรอบโลก: เทรนด์เทคโนโลยีและเศรษฐกิจประจำสัปดาห์', category: 'Global News', time: 'รอบ 12:00 น.', desc: 'อัปเดตความเคลื่อนไหวครั้งสำคัญของเศรษฐกิจโลก' },
+  { title: 'นวัตกรรม AI พลิกโฉมอุตสาหกรรม', category: 'Technology', time: 'รอบ 06:00 น.', desc: 'เจาะลึกการนำปัญญาประดิษฐ์มาปรับใช้ในองค์กร' }
+];
+
+function loadData() {
+  renderNews();
+  const settings = JSON.parse(localStorage.getItem('just_settings')) || {};
+  if(settings.tagline) document.getElementById('justTagline').value = settings.tagline;
+  if(settings.line) document.getElementById('justLine').value = settings.line;
+}
+
+function renderNews() {
+  const list = document.getElementById('newsList');
+  if(newsData.length === 0) {
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">ยังไม่มีรายการข่าว</p>';
+    return;
+  }
+  list.innerHTML = newsData.map((n, i) => `
+    <div class="item-row">
+      <div><b>[${n.category}]</b> ${n.title} <small style="color:var(--muted)">(${n.time})</small></div>
+      <button class="del-btn" onclick="deleteNews(${i})">ลบ</button>
+    </div>
+  `).join('');
+}
+
+document.getElementById('newsForm').onsubmit = (e) => {
+  e.preventDefault();
+  const newItem = {
+    title: document.getElementById('newsTitle').value,
+    category: document.getElementById('newsCat').value,
+    time: document.getElementById('newsTime').value,
+    desc: document.getElementById('newsDesc').value
+  };
+  newsData.unshift(newItem);
+  localStorage.setItem('wwn_news', JSON.stringify(newsData));
+  renderNews();
+  document.getElementById('newsForm').reset();
+  showAlert();
+};
+
+window.deleteNews = (i) => {
+  if(confirm('ต้องการลบข่าวนี้ใช่หรือไม่?')) {
+    newsData.splice(i, 1);
+    localStorage.setItem('wwn_news', JSON.stringify(newsData));
+    renderNews();
+    showAlert();
+  }
+};
+
+document.getElementById('justForm').onsubmit = (e) => {
+  e.preventDefault();
+  const settings = {
+    tagline: document.getElementById('justTagline').value,
+    line: document.getElementById('justLine').value
+  };
+  localStorage.setItem('just_settings', JSON.stringify(settings));
+  showAlert();
+};
+</script>
+</body>
+</html>
